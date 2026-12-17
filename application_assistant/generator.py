@@ -114,6 +114,10 @@ def write_docx(job: dict, pack: dict, out_dir: str) -> str | None:
     except ImportError:
         return None
     os.makedirs(out_dir, exist_ok=True)
+    safe = re.sub(r"[^A-Za-z0-9_-]+", "_", f"{job['company']}_{job['title']}")[:60]
+    existing = os.path.join(out_dir, f"{job['id']}_{(job.get('content_hash') or 'x')[:6]}_{safe}.docx")
+    if os.path.exists(existing):
+        return existing
     doc = Document()
     style = doc.styles["Normal"]
     style.font.name, style.font.size = "Calibri", Pt(11)
@@ -142,6 +146,10 @@ def write_docx(job: dict, pack: dict, out_dir: str) -> str | None:
     for para in pack["email"].split("\n\n"):
         doc.add_paragraph(para)
     safe = re.sub(r"[^A-Za-z0-9_-]+", "_", f"{job['company']}_{job['title']}")[:60]
-    path = os.path.join(out_dir, f"{job['id']}_{safe}.docx")
+    # Name includes the advert's content hash: the file is only rebuilt when
+    # the advert changes, so hourly runs don't commit 100+ rewritten binaries.
+    path = os.path.join(out_dir, f"{job['id']}_{(job.get('content_hash') or 'x')[:6]}_{safe}.docx")
+    if os.path.exists(path):
+        return path
     doc.save(path)
     return path

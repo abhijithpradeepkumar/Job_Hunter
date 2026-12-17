@@ -10,6 +10,16 @@ from typing import Iterable
 from .base import BaseCollector, RawJob, SourceError, html_to_text, to_iso_date
 
 
+def _entries(items):
+    """Board lists accept 'slug' or {'slug': 'Display Name'}."""
+    for it in items or []:
+        if isinstance(it, dict):
+            for slug, name in it.items():
+                yield str(slug), str(name)
+        else:
+            yield str(it), str(it).replace("-", " ").title()
+
+
 class AdzunaCollector(BaseCollector):
     """https://developer.adzuna.com - needs ADZUNA_APP_ID and ADZUNA_APP_KEY."""
     name = "adzuna"
@@ -112,7 +122,7 @@ class GreenhouseCollector(BaseCollector):
     URL = "https://boards-api.greenhouse.io/v1/boards/{board}/jobs"
 
     def collect(self) -> Iterable[RawJob]:
-        for board in self.config.get("boards", []):
+        for board, _display in _entries(self.config.get("boards")):
             try:
                 data = self.http.get(self.URL.format(board=board), params={"content": "true"})
             except SourceError as exc:
@@ -134,7 +144,7 @@ class LeverCollector(BaseCollector):
     URL = "https://api.lever.co/v0/postings/{company}"
 
     def collect(self) -> Iterable[RawJob]:
-        for company in self.config.get("companies", []):
+        for company, display in _entries(self.config.get("companies")):
             try:
                 data = self.http.get(self.URL.format(company=company), params={"mode": "json"})
             except SourceError as exc:
@@ -151,7 +161,7 @@ class LeverCollector(BaseCollector):
                 if sr.get("min"):
                     sal = f"{sr.get('currency', '')} {sr['min']:,} - {sr.get('max', sr['min']):,} {sr.get('interval', '')}".strip()
                 yield RawJob(
-                    title=j.get("text", ""), company=company.replace("-", " ").title(),
+                    title=j.get("text", ""), company=display,
                     url=j.get("hostedUrl") or j.get("applyUrl", ""), source=f"Lever ({company})",
                     location=cats.get("location", ""), description="\n\n".join(p for p in parts if p),
                     employment_type=cats.get("commitment", ""), salary=sal,
@@ -166,7 +176,7 @@ class AshbyCollector(BaseCollector):
     URL = "https://api.ashbyhq.com/posting-api/job-board/{board}"
 
     def collect(self) -> Iterable[RawJob]:
-        for board in self.config.get("boards", []):
+        for board, display in _entries(self.config.get("boards")):
             try:
                 data = self.http.get(self.URL.format(board=board), params={"includeCompensation": "true"})
             except SourceError as exc:
@@ -178,7 +188,7 @@ class AshbyCollector(BaseCollector):
                 addr = ((j.get("address") or {}).get("postalAddress") or {})
                 comp = j.get("compensation") or {}
                 yield RawJob(
-                    title=j.get("title", ""), company=board.replace("-", " ").title(),
+                    title=j.get("title", ""), company=display,
                     url=j.get("jobUrl") or j.get("applyUrl", ""), source=f"Ashby ({board})",
                     location=j.get("location", ""),
                     description=j.get("descriptionPlain") or html_to_text(j.get("descriptionHtml")),

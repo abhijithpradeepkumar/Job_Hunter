@@ -9,7 +9,7 @@ import re
 
 from . import international
 from .geo import country_from_text, country_name, is_remote
-from .keywords import (GENERIC_IT_TITLE, JUNIOR_TITLE, ROBOTICS_BODY, ROBOTICS_TITLE, SENIOR_TITLE,
+from .keywords import (GENERIC_IT_TITLE, JUNIOR_TITLE, NON_ENGINEERING_TITLE, ROBOTICS_BODY, ROBOTICS_TITLE, SENIOR_TITLE,
                        classify_category, find_skills, flags_for)
 
 _YEARS = re.compile(r"(?:(?:at least|minimum(?: of)?|min\.?)\s*)?(\d{1,2})\s*(?:\+|-|–|to)?\s*(\d{1,2})?\s*\+?\s*(?:years?|yrs?)", re.I)
@@ -180,6 +180,20 @@ def score_job(job: dict, profile: dict, settings: dict) -> dict:
 
     total = round(robotics + skills_score + exp_score + edu + loc + quality)
     total = max(0, min(100, total))
+    # Hard caps: a strong skills overlap must not hide a blocker.
+    caps = []
+    if senior and not junior:
+        caps.append((69, "Senior / leadership title"))
+    if NON_ENGINEERING_TITLE.search(title) and not re.search(r"\bengineer\b|\bdeveloper\b", title, re.I):
+        caps.append((55, "Not an engineering role"))
+    if country not in ("IN", "") and intl["sponsorship"] == international.SPONSOR_NOT:
+        caps.append((60, "Existing work authorisation required"))
+    if country != "IN" and intl["language_requirements"] != "English / not stated":
+        caps.append((65, f"{intl['language_requirements']} required"))
+    for cap, reason in caps:
+        if total > cap:
+            total = cap
+            exp_gap.append(f"Score capped at {cap}: {reason.lower()}.")
 
     # ---- explanation
     why = []
@@ -206,7 +220,7 @@ def score_job(job: dict, profile: dict, settings: dict) -> dict:
         rec = "Consider (stretch)"
     else:
         rec = "Skip"
-    if country not in ("IN", "") and not remote and intl["sponsorship"] == international.SPONSOR_NOT and rec != "Skip":
+    if country not in ("IN", "") and intl["sponsorship"] == international.SPONSOR_NOT and rec != "Skip":
         rec += " - only if you already have work authorisation"
     if intl["language_requirements"] != "English / not stated" and country != "IN" and rec != "Skip":
         rec += f" - needs {intl['language_requirements']}"

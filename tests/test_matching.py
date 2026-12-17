@@ -76,3 +76,15 @@ def test_country_detection():
     assert country_from_text("Remote") == ""
     assert country_from_text("Eindhoven") == "NL"
     assert country_from_text("Ukraine") == ""
+
+
+def test_blockers_cap_the_score():
+    strong = "ROS 2, SLAM, Nav2, Python, Linux, path planning, multi-robot, OpenCV. MSc robotics."
+    assert score_job(job("Senior Robotics Engineer", strong), PROFILE, SETTINGS)["match_score"] <= 69
+    assert score_job(job("Co-Founder & CTO Robotics", strong), PROFILE, SETTINGS)["match_score"] <= 69
+    assert score_job(job("Robot Operator", strong), PROFILE, SETTINGS)["match_score"] <= 55
+    us = score_job(job("Robotics Engineer", strong + " Must be authorized to work in the US.", "Boston, MA"), PROFILE, SETTINGS)
+    assert us["match_score"] <= 60 and any("capped" in g for g in us["experience_gaps"])
+    assert score_job(job("Robotics Engineering Technician", strong), PROFILE, SETTINGS)["match_score"] <= 55
+    remote_us = score_job(job("Robotics Engineer", strong + " Remote. ITAR: must be a U.S. person.", "Chicago, IL", remote=True), PROFILE, SETTINGS)
+    assert remote_us["match_score"] <= 60

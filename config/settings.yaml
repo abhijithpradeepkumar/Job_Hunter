@@ -66,18 +66,17 @@ sources:
     enabled: true
     min_interval_hours: 3
     # Public Greenhouse board tokens (boards.greenhouse.io/<token>).
-    # Unverified tokens are fine: a 404 is logged on the System Status
-    # panel and the run continues. Remove ones that keep failing.
-    boards: [agilityrobotics, figureai, skydio, nuro, waymo, anduril, formic,
-             locusrobotics, wayve, gecko, sarcos, dexterity, symbotic, zipline]
+    # All verified on the first run (2026-12-17). A wrong token just logs a
+    # 404 on the System Status panel; the run continues.
+    boards: [agilityrobotics, figureai, nuro, waymo, formic, locusrobotics]
   lever:
     enabled: true
     min_interval_hours: 3
-    companies: [zoox, shieldai, ottonomy, brightmachines, path-robotics, kodiak]
+    companies: [zoox, {shieldai: Shield AI}, {brightmachines: Bright Machines}]
   ashby:
     enabled: true
     min_interval_hours: 3
-    boards: [humanoid, oxa, neura-robotics, physicalintelligence, 1x, carbon-robotics]
+    boards: [humanoid, oxa, {physicalintelligence: Physical Intelligence}, {1x: 1X}, carbon-robotics]
   career_pages:
     enabled: true
     min_interval_hours: 12

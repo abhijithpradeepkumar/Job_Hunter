@@ -90,7 +90,10 @@ GENERIC_IT_TITLE = re.compile(
     r"\b(front[- ]?end|web developer|wordpress|php|salesforce|sap\b|seo|marketing|sales|account "
     r"executive|recruit|customer success|support specialist|devops|data analyst|business analyst|"
     r"product manager|ui/ux|designer|\.net|java developer|full[- ]?stack|accountant|hr\b|legal)", re.I)
-SENIOR_TITLE = re.compile(r"\b(senior|sr\.?|staff|principal|lead|head of|director|manager|architect|vp)\b", re.I)
+SENIOR_TITLE = re.compile(r"\b(senior|sr\.?|staff|principal|lead|head of|director|manager|architect|vp|cto|ceo|chief|co-?founder|founding)\b", re.I)
+# Roles that are not engineering positions even when they mention robots.
+NON_ENGINEERING_TITLE = re.compile(r"\b(operator|technician|data collect\w*|teleoperat\w*|pilot|driver|assembler|"
+                                   r"recruit\w*|sales|marketing|account|finance|counsel|people|talent)\b", re.I)
 JUNIOR_TITLE = re.compile(r"\b(intern(ship)?|graduate|grad|junior|jr\.?|trainee|entry[- ]level|new grad|"
                           r"werkstudent|working student|apprentice|associate|early career|fresher)\b", re.I)
 

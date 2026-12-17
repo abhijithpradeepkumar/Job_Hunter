@@ -18,7 +18,7 @@ _NEG = [
     r"must\s+(already\s+)?(have|hold|possess)\s+(the\s+|a\s+|valid\s+|full\s+)*(right|authori[sz]ation|permit|eligibility)\s+to\s+work",
     r"(must|need to)\s+be\s+(legally\s+)?(authori[sz]ed|eligible)\s+to\s+work",
     r"(us|u\.s\.) (citizen|person)s?(hip)?\s+(is\s+)?required|requires?\s+(us|u\.s\.)\s+citizenship|security clearance",
-    r"itar|export control.{0,40}(u\.s\.|us) person",
+    r"\bitar\b|export control.{0,40}(u\.s\.|us) person",
     r"existing\s+(right|authori[sz]ation)\s+to\s+work",
 ]
 _POS = [
