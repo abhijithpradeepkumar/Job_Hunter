@@ -1,0 +1,30 @@
+[
+ {
+  "started": "2026-12-17 07:20",
+  "ok": true,
+  "errors": [
+   "greenhouse: board 'skydio': 404 not found: https://boards-api.greenhouse.io/v1/boards/skydio/jobs",
+   "greenhouse: board 'anduril': 404 not found: https://boards-api.greenhouse.io/v1/boards/anduril/jobs",
+   "greenhouse: board 'wayve': 404 not found: https://boards-api.greenhouse.io/v1/boards/wayve/jobs",
+   "greenhouse: board 'gecko': 404 not found: https://boards-api.greenhouse.io/v1/boards/gecko/jobs",
+   "greenhouse: board 'sarcos': 404 not found: https://boards-api.greenhouse.io/v1/boards/sarcos/jobs",
+   "lever: company 'ottonomy': 404 not found: https://api.lever.co/v0/postings/ottonomy",
+   "lever: company 'path-robotics': 404 not found: https://api.lever.co/v0/postings/path-robotics",
+   "lever: company 'kodiak': 404 not found: https://api.lever.co/v0/postings/kodiak",
+   "ashby: board 'neura-robotics': 404 not found: https://api.ashbyhq.com/posting-api/job-board/neura-robotics"
+  ],
+  "stats": {
+   "new": 611,
+   "updated": 0,
+   "unchanged": 0,
+   "duplicates_in_run": 395,
+   "collected": 2742,
+   "kept": 1006,
+   "filtered_out": 1736,
+   "packs": 133,
+   "total": 611,
+   "tracker_added": 0
+  },
+  "finished": "2026-12-17 07:21"
+ }
+]
