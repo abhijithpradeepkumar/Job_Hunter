@@ -1,0 +1,107 @@
+name: Robotics Job Search
+
+on:
+  schedule:
+    # Every hour at minute 17 (UTC). To change the frequency edit this line
+    # and `schedule_cron` in config/settings.yaml, e.g. "17 */3 * * *" = every 3 hours.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Ignore per-source minimum intervals"
+        type: boolean
+        default: false
+      only:
+        description: "Only these sources (comma-separated, blank = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: job-search
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write          # commit updated data, Excel and dashboard JSON
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Search for jobs
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          IN_FORCE: ${{ inputs.force }}
+          IN_ONLY: ${{ inputs.only }}
+        run: |
+          ARGS=()
+          if [ "$IN_FORCE" = "true" ]; then ARGS+=(--force); fi
+          if [ -n "$IN_ONLY" ]; then ARGS+=(--only "$IN_ONLY"); fi
+          python main.py "${ARGS[@]}"
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-log-${{ github.run_id }}
+          path: logs/last_run.log
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Commit updated database
+        run: |
+          git config user.name "job-hunter-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Job search update $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do
+            if ! git pull --rebase origin "${GITHUB_REF_NAME}"; then
+              # Someone (you) changed the same files during this run, e.g. uploaded an
+              # edited robotics_jobs.xlsx. Never overwrite your edits: skip this update;
+              # the next run starts from your version.
+              git rebase --abort || true
+              echo "::warning::Repository changed during the run; update skipped to protect your edits."
+              exit 0
+            fi
+            git push && exit 0
+            echo "Push failed, retrying ($i)…"; sleep $((i * 10))
+          done
+          exit 1
+
+  deploy:
+    needs: search
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}    # pick up the commit the search job just pushed
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

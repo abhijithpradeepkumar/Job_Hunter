@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.tmp
+*.tmp.xlsx
+~$*.xlsx
+logs/*
+!logs/.gitkeep
+# Private files never committed: put your real CV and contact details here locally.
+private/
+*.pdf
