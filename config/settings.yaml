@@ -1,0 +1,98 @@
+# Robotics Job Hunter settings.
+# How often the search runs is set by the cron line in
+# .github/workflows/job_search.yml. Keep `schedule_cron` below in sync:
+# it is only used to show "next scheduled search" on the dashboard.
+schedule_cron: "17 * * * *"
+
+scoring:
+  high_match_threshold: 80      # HIGH MATCH sheet
+  assistant_threshold: 70       # application packs generated at/above this
+  min_score_to_store: 35        # below this a job is not stored at all
+  min_robotics_relevance: 6     # out of 30; filters out generic IT jobs
+  stale_after_days: 21          # jobs not seen for this long are marked stale
+
+# Search keywords sent to search-capable APIs (Adzuna, Remotive).
+search_terms:
+  - "robotics engineer"
+  - "ROS"
+  - "SLAM"
+  - "embedded software engineer"
+  - "computer vision engineer"
+  - "autonomous navigation"
+  - "drone engineer"
+  - "mechatronics engineer"
+
+locations:
+  india_preferred: [bangalore, bengaluru, kochi, cochin, coimbatore, chennai, hyderabad,
+                    pune, mumbai, delhi, new delhi, gurgaon, gurugram, noida]
+  # 0-10 base location score by country code. Tiers follow the visa
+  # research in the project notes (NL/JP/UK/DE first; US/CA/CH low
+  # because of sponsorship cost and salary floors). Edit freely.
+  country_scores:
+    IN: 10
+    NL: 8
+    JP: 8
+    GB: 8
+    DE: 8
+    AE: 6
+    SE: 6
+    DK: 5
+    SG: 5
+    AU: 5
+    IE: 5
+    US: 4
+    CA: 4
+    CH: 4
+  default_country_score: 4
+  remote_score: 8
+
+sources:
+  adzuna:
+    enabled: true
+    min_interval_hours: 6        # free tier has a daily call cap
+    countries: [in, gb, de, nl, us, ca, sg, au, ch]
+    terms_per_run: 3             # rotates through search_terms
+    results_per_page: 50
+    max_days_old: 30
+  arbeitnow:
+    enabled: true
+    min_interval_hours: 2
+    max_pages: 5
+  remotive:
+    enabled: true
+    min_interval_hours: 12       # Remotive asks API users to call rarely
+    category: "software-dev"
+  greenhouse:
+    enabled: true
+    min_interval_hours: 3
+    # Public Greenhouse board tokens (boards.greenhouse.io/<token>).
+    # Unverified tokens are fine: a 404 is logged on the System Status
+    # panel and the run continues. Remove ones that keep failing.
+    boards: [agilityrobotics, figureai, skydio, nuro, waymo, anduril, formic,
+             locusrobotics, wayve, gecko, sarcos, dexterity, symbotic, zipline]
+  lever:
+    enabled: true
+    min_interval_hours: 3
+    companies: [zoox, shieldai, ottonomy, brightmachines, path-robotics, kodiak]
+  ashby:
+    enabled: true
+    min_interval_hours: 3
+    boards: [humanoid, oxa, neura-robotics, physicalintelligence, 1x, carbon-robotics]
+  career_pages:
+    enabled: true
+    min_interval_hours: 12
+    # Official career / university vacancy pages that publish schema.org
+    # JobPosting data (JSON-LD). robots.txt is checked before each fetch.
+    urls: []
+  rss:
+    enabled: true
+    min_interval_hours: 6
+    # Any public job RSS/Atom feed, e.g. a university vacancies feed.
+    feeds: []
+
+http:
+  timeout_seconds: 25
+  retries: 3
+  backoff_factor: 2
+  user_agent: "RoboticsJobHunter/1.0 (personal job search; contact via GitHub repo)"
+  delay_between_requests_seconds: 1.0

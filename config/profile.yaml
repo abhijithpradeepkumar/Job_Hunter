@@ -1,0 +1,62 @@
+# Job-matching profile.
+# This file is PUBLIC if the repository is public. It holds skills and
+# education only: no name, email, phone, address or CV text. Contact
+# details are left as placeholders in generated cover letters.
+
+headline: "Robotics engineer (MSc Robotics) with a Python / AI data engineering background"
+
+education:
+  - degree: "MSc Robotics"
+    institution: "University of Birmingham, UK"
+    level: masters
+  - degree: "BTech Electronics and Communication Engineering"
+    level: bachelors
+
+experience:
+  - role: "Python Developer / AI Data Engineer"
+    company: "TCS"
+    skills: [python, flask, rest api, mysql, sql, etl, pandas, machine learning]
+
+# Skills used for matching. Keep this honest: only list what you can
+# discuss confidently in an interview.
+skills:
+  core_robotics: [ros, ros 2, slam, autonomous navigation, path planning, multi-robot,
+                  motion planning, urdf, moveit, rviz, reinforcement learning,
+                  robotic arm, kinematics, lidar, localization, simulation]
+  # Add gazebo, sensor fusion, i2c/spi/uart etc. here only if you have used them.
+  software: [python, c, flask, rest api, mysql, sql, etl, pandas, numpy, machine learning,
+             git, linux]
+  embedded: [embedded systems, arduino, esp32, raspberry pi, microcontrollers, electronics]
+  vision: [computer vision, opencv]
+  aerial: [uav, drones]
+
+# Skills you are actively learning. They count as half a match and are
+# never claimed in cover letters.
+learning: [c++, nav2]
+
+projects:
+  - name: "Warehouse multi-robot path planning (MSc)"
+    summary: "Multi-robot path planning in a simulated warehouse using Conflict-Based Search and prioritized planning."
+    tags: [multi-robot, path planning, motion planning, python, simulation, warehouse, amr, agv, fleet]
+  - name: "SARSA hotel delivery robot"
+    summary: "Reinforcement-learning (SARSA) policy for an indoor hotel delivery robot."
+    tags: [reinforcement learning, machine learning, autonomous navigation, python, service robot]
+  - name: "ROS 2 SLAM and autonomous navigation"
+    summary: "SLAM and autonomous navigation with ROS / ROS 2 on a Raspberry Pi 5 with an RPLIDAR A1."
+    tags: [ros, ros 2, slam, autonomous navigation, lidar, raspberry pi, linux, nav2, localization]
+  - name: "5-DOF robotic arm"
+    summary: "5-DOF arm modelled in URDF and planned with MoveIt, visualised in RViz."
+    tags: [robotic arm, urdf, moveit, rviz, kinematics, manipulation, ros]
+  - name: "Embedded and UAV projects"
+    summary: "Arduino, ESP32 and microcontroller builds, including UAV projects."
+    tags: [embedded systems, arduino, esp32, microcontrollers, uav, drones, electronics, firmware]
+  - name: "Computer vision with OpenCV"
+    summary: "Computer-vision pipelines built with OpenCV."
+    tags: [computer vision, opencv, perception, python, image processing]
+
+# CV variants: the assistant picks one per job by category.
+cv_versions:
+  robotics_software: "CV A: Robotics Software (ROS 2, SLAM, navigation, multi-robot planning first)"
+  embedded: "CV B: Embedded / Firmware (Arduino, ESP32, Raspberry Pi, UAV, electronics first)"
+  vision: "CV C: Perception / Computer Vision (OpenCV, LiDAR, SLAM first)"
+  ai_data: "CV D: AI + Robotics (Python, ML, data engineering at TCS, RL project first)"
