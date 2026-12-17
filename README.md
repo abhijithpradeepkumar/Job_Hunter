@@ -5,7 +5,7 @@ A personal job-search system that runs on GitHub Actions, even when your laptop 
 It **never** applies for you, creates accounts, accepts declarations or sends email. Every "Apply" button opens the employer's own page.
 
 ```
-collectors/            job sources (Adzuna, Arbeitnow, Remotive, Greenhouse, Lever, Ashby,
+collectors/            job sources (Adzuna, Arbeitnow, Remotive, Greenhouse, Lever, Ashby, Workable,
                        schema.org career pages, RSS) + HTTP client with retries & robots.txt
 matching/              rule-based scorer, skills vocabulary, country & visa analysis
 database/              JSON master store with duplicate detection, Excel builder
@@ -34,7 +34,9 @@ Repository → **Settings → Actions → General → Workflow permissions** →
    * Name `ADZUNA_APP_ID`, value = your application ID
    * Name `ADZUNA_APP_KEY`, value = your application key
 
-Without these, Adzuna shows "needs credentials" on the dashboard and everything else still runs. Adzuna covers India, UK, Germany, Netherlands, US, Canada, Singapore, Australia and Switzerland. The free tier caps daily calls, so Adzuna is only called every 6 hours (`min_interval_hours` in `config/settings.yaml`).
+Without these, Adzuna shows "needs credentials" on the dashboard and everything else still runs. **Adzuna is the main source of Indian jobs.** India is searched on every Adzuna run (every 3 hours) with 11 robotics search terms. The UK, Germany, Netherlands, US, Canada, Singapore, Australia and Switzerland are searched every second run. That's about 160 calls a day.
+
+Indian robotics companies are also read directly from their public job boards, with no key needed: Skild AI and Bhindi Labs (Greenhouse), Botsync and Weekday client roles (Workable). Add more under `workable.accounts` or the Greenhouse/Lever/Ashby lists.
 
 ### 4. Run it the first time
 **Actions → Robotics Job Search → Run workflow**. Tick *force* to make every source run immediately. After about 3-5 minutes:

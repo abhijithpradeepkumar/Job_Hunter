@@ -34,35 +34,78 @@ class AdzunaCollector(BaseCollector):
         start = (int(time.time() // 3600) // max(1, self.config.get("min_interval_hours", 6))) * n
         return [terms[(start + i) % len(terms)] for i in range(n)]
 
+    def _plan(self) -> list[tuple[str, str]]:
+        """India (priority countries) on every run with all its terms; other
+        countries on alternate runs with a rotating subset. Keeps the daily
+        call count within Adzuna's free tier."""
+        plan = []
+        priority = [c.lower() for c in self.config.get("priority_countries", ["in"])]
+        for c in priority:
+            for t in self.config.get("priority_terms") or self.settings.get("search_terms", []):
+                plan.append((c, t))
+        bucket = int(time.time() // 3600) // max(1, self.config.get("min_interval_hours", 3))
+        if bucket % max(1, self.config.get("other_countries_every_n_runs", 2)) == 0:
+            for c in self.config.get("countries", []):
+                if c.lower() not in priority:
+                    plan.extend((c, t) for t in self._terms_for_this_run())
+        return plan
+
     def collect(self) -> Iterable[RawJob]:
         app_id, app_key = os.environ["ADZUNA_APP_ID"], os.environ["ADZUNA_APP_KEY"]
-        for country in self.config.get("countries", ["gb"]):
-            for term in self._terms_for_this_run():
-                params = {"app_id": app_id, "app_key": app_key, "what": term,
-                          "results_per_page": self.config.get("results_per_page", 50),
-                          "max_days_old": self.config.get("max_days_old", 30),
-                          "content-type": "application/json"}
-                try:
-                    data = self.http.get(self.URL.format(country=country), params=params)
-                except SourceError as exc:
-                    self.warn(f"{country}/{term}: {exc}")
-                    continue
-                for r in data.get("results", []):
-                    sal = ""
-                    if r.get("salary_min"):
-                        lo, hi = int(r["salary_min"]), int(r.get("salary_max") or r["salary_min"])
-                        sal = f"{lo:,}" if lo == hi else f"{lo:,} - {hi:,}"
-                        if r.get("salary_is_predicted") in ("1", 1):
-                            sal += " (Adzuna estimate)"
-                    yield RawJob(
-                        title=r.get("title", ""), company=(r.get("company") or {}).get("display_name", ""),
-                        url=r.get("redirect_url", ""), source="Adzuna",
-                        location=(r.get("location") or {}).get("display_name", ""),
-                        description=html_to_text(r.get("description")),
-                        employment_type=" ".join(x for x in (r.get("contract_time"), r.get("contract_type")) if x),
-                        salary=sal, date_posted=to_iso_date(r.get("created")),
-                        country_hint=country.upper(),
-                        extra={"description_is_snippet": True})
+        for country, term in self._plan():
+            params = {"app_id": app_id, "app_key": app_key, "what": term,
+                      "results_per_page": self.config.get("results_per_page", 50),
+                      "max_days_old": self.config.get("max_days_old", 30),
+                      "content-type": "application/json"}
+            try:
+                data = self.http.get(self.URL.format(country=country), params=params)
+            except SourceError as exc:
+                self.warn(f"{country}/{term}: {exc}")
+                continue
+            for r in data.get("results", []):
+                sal = ""
+                if r.get("salary_min"):
+                    lo, hi = int(r["salary_min"]), int(r.get("salary_max") or r["salary_min"])
+                    sal = f"{lo:,}" if lo == hi else f"{lo:,} - {hi:,}"
+                    if r.get("salary_is_predicted") in ("1", 1):
+                        sal += " (Adzuna estimate)"
+                yield RawJob(
+                    title=r.get("title", ""), company=(r.get("company") or {}).get("display_name", ""),
+                    url=r.get("redirect_url", ""), source="Adzuna",
+                    location=(r.get("location") or {}).get("display_name", ""),
+                    description=html_to_text(r.get("description")),
+                    employment_type=" ".join(x for x in (r.get("contract_time"), r.get("contract_type")) if x),
+                    salary=sal, date_posted=to_iso_date(r.get("created")),
+                    country_hint=country.upper(),
+                    extra={"description_is_snippet": True})
+
+
+class WorkableCollector(BaseCollector):
+    """Public Workable job widgets: apply.workable.com/api/v1/widget/accounts/<account>"""
+    name = "workable"
+    URL = "https://apply.workable.com/api/v1/widget/accounts/{account}"
+
+    def collect(self) -> Iterable[RawJob]:
+        for account, display in _entries(self.config.get("accounts")):
+            try:
+                data = self.http.get(self.URL.format(account=account), params={"details": "true"})
+            except SourceError as exc:
+                self.warn(f"account '{account}': {exc}")
+                continue
+            company = (data.get("name") or "").strip() or display
+            for j in data.get("jobs", []):
+                locs = j.get("locations") or [{"city": j.get("city"), "region": j.get("state"), "country": j.get("country")}]
+                loc = "; ".join(", ".join(x for x in (l.get("city"), l.get("region"), l.get("country")) if x) for l in locs)
+                cc = (locs[0].get("countryCode") or "") if locs else ""
+                yield RawJob(
+                    title=j.get("title", ""), company=company,
+                    url=j.get("url") or j.get("shortlink") or j.get("application_url", ""),
+                    source=f"Workable ({account})", location=loc,
+                    description=html_to_text(j.get("description")),
+                    employment_type=j.get("employment_type", ""),
+                    date_posted=to_iso_date(j.get("published_on") or j.get("created_at")),
+                    remote=bool(j.get("telecommuting")) or None,
+                    country_hint=cc.upper() if len(cc) == 2 else "")
 
 
 class ArbeitnowCollector(BaseCollector):

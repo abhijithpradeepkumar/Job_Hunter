@@ -49,9 +49,16 @@ locations:
 sources:
   adzuna:
     enabled: true
-    min_interval_hours: 6        # free tier has a daily call cap
-    countries: [in, gb, de, nl, us, ca, sg, au, ch]
-    terms_per_run: 3             # rotates through search_terms
+    min_interval_hours: 3        # free tier has a daily call cap (~8 runs/day here)
+    # India is searched on every Adzuna run with all priority_terms.
+    priority_countries: [in]
+    priority_terms: ["robotics engineer", "robotics software", "ROS", "SLAM", "autonomous navigation",
+                     "embedded software engineer", "firmware engineer", "drone engineer",
+                     "computer vision engineer", "mechatronics engineer", "AMR"]
+    # Other countries: every 2nd Adzuna run, 3 rotating search_terms each.
+    countries: [gb, de, nl, us, ca, sg, au, ch]
+    other_countries_every_n_runs: 2
+    terms_per_run: 3
     results_per_page: 50
     max_days_old: 30
   arbeitnow:
@@ -68,7 +75,8 @@ sources:
     # Public Greenhouse board tokens (boards.greenhouse.io/<token>).
     # All verified on the first run (2026-12-17). A wrong token just logs a
     # 404 on the System Status panel; the run continues.
-    boards: [agilityrobotics, figureai, nuro, waymo, formic, locusrobotics]
+    boards: [agilityrobotics, figureai, nuro, waymo, formic, locusrobotics,
+             {skildai-careers: Skild AI}, {bhindilabspteltd: Bhindi Labs}]
   lever:
     enabled: true
     min_interval_hours: 3
@@ -77,6 +85,12 @@ sources:
     enabled: true
     min_interval_hours: 3
     boards: [humanoid, oxa, {physicalintelligence: Physical Intelligence}, {1x: 1X}, carbon-robotics]
+  workable:
+    enabled: true
+    min_interval_hours: 3
+    # Public Workable accounts (apply.workable.com/<account>). Weekday is an
+    # Indian hiring platform; its non-robotics roles are filtered out by score.
+    accounts: [{botsync-1: Botsync}, {weekday-1: Weekday (client roles)}]
   career_pages:
     enabled: true
     min_interval_hours: 12

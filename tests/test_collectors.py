@@ -85,3 +85,27 @@ def test_jsonld_jobposting_extraction():
     assert len(posts) == 1
     raw = jobposting_to_raw(posts[0], "https://uni/vacancies", "Career page")
     assert raw.deadline == "2027-01-15" and raw.country_hint == "NL" and raw.company == "Uni Lab"
+
+
+def test_workable_widget_shape():
+    from collectors.sources import WorkableCollector
+    http = FakeHttp({"workable": {"name": "Botsync", "jobs": [{
+        "title": "Robotics Software Engineer - L1", "shortcode": "3A91BA959E", "url": "https://apply.workable.com/j/3A91BA959E",
+        "employment_type": "Full-time", "telecommuting": False, "published_on": "2026-07-31",
+        "description": "<p>ROS 2 on Ubuntu</p>",
+        "locations": [{"country": "India", "countryCode": "IN", "city": "Bengaluru", "region": "Karnataka"}]}]}})
+    j = list(WorkableCollector({"accounts": [{"botsync-1": "Botsync"}]}, SETTINGS, http).collect())[0]
+    assert j.company == "Botsync" and j.country_hint == "IN" and "Bengaluru" in j.location and j.description == "ROS 2 on Ubuntu"
+
+
+def test_adzuna_plan_prioritises_india(monkeypatch):
+    from collectors.sources import AdzunaCollector
+    cfg = {"priority_countries": ["in"], "priority_terms": ["ros", "slam"], "countries": ["gb", "de"],
+           "terms_per_run": 2, "min_interval_hours": 3, "other_countries_every_n_runs": 2}
+    plans = []
+    for hour in (0, 3):
+        monkeypatch.setattr("collectors.sources.time.time", lambda h=hour: h * 3600)
+        plans.append(AdzunaCollector(cfg, {"search_terms": ["a", "b", "c"]}, None)._plan())
+    for plan in plans:
+        assert ("in", "ros") in plan and ("in", "slam") in plan
+    assert sum(1 for c, _ in plans[0] + plans[1] if c != "in") == 4      # others only on alternate runs
