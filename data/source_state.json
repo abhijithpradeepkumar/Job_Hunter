@@ -6,13 +6,13 @@
  },
  "arbeitnow": {
   "enabled": true,
-  "last_run": "2026-12-18 11:22",
+  "last_run": "2026-12-18 17:42",
   "last_status": "ok",
   "jobs_found": 1500,
   "error": "",
   "warnings": [],
-  "seconds": 4.2,
-  "last_success": "2026-12-18 11:22"
+  "seconds": 4.1,
+  "last_success": "2026-12-18 17:42"
  },
  "remotive": {
   "enabled": true,
@@ -26,35 +26,35 @@
  },
  "greenhouse": {
   "enabled": true,
-  "last_run": "2026-12-18 11:22",
+  "last_run": "2026-12-18 17:42",
   "last_status": "partial",
-  "jobs_found": 723,
+  "jobs_found": 724,
   "error": "",
   "warnings": [
    "board 'bhindilabspteltd': 404 not found: https://boards-api.greenhouse.io/v1/boards/bhindilabspteltd/jobs"
   ],
   "seconds": 7.1,
-  "last_success": "2026-12-18 11:22"
+  "last_success": "2026-12-18 17:42"
  },
  "lever": {
   "enabled": true,
-  "last_run": "2026-12-18 11:22",
+  "last_run": "2026-12-18 17:42",
   "last_status": "ok",
   "jobs_found": 288,
   "error": "",
   "warnings": [],
-  "seconds": 2.1,
-  "last_success": "2026-12-18 11:22"
+  "seconds": 5.3,
+  "last_success": "2026-12-18 17:42"
  },
  "ashby": {
   "enabled": true,
-  "last_run": "2026-12-18 11:22",
+  "last_run": "2026-12-18 17:42",
   "last_status": "ok",
   "jobs_found": 274,
   "error": "",
   "warnings": [],
   "seconds": 4.1,
-  "last_success": "2026-12-18 11:22"
+  "last_success": "2026-12-18 17:42"
  },
  "career_pages": {
   "enabled": true,
@@ -68,22 +68,22 @@
  },
  "rss": {
   "enabled": true,
-  "last_run": "2026-12-18 11:22",
+  "last_run": "2026-12-18 17:42",
   "last_status": "ok",
   "jobs_found": 0,
   "error": "",
   "warnings": [],
   "seconds": 0.0,
-  "last_success": "2026-12-18 11:22"
+  "last_success": "2026-12-18 17:42"
  },
  "workable": {
   "enabled": true,
-  "last_run": "2026-12-18 11:22",
+  "last_run": "2026-12-18 17:42",
   "last_status": "ok",
-  "jobs_found": 1551,
+  "jobs_found": 1493,
   "error": "",
   "warnings": [],
-  "seconds": 2.5,
-  "last_success": "2026-12-18 11:22"
+  "seconds": 2.2,
+  "last_success": "2026-12-18 17:42"
  }
 }
