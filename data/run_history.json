@@ -266,5 +266,23 @@
    "tracker_added": 0
   },
   "finished": "2026-12-19 20:16"
+ },
+ {
+  "started": "2026-12-19 23:03",
+  "ok": true,
+  "errors": [],
+  "stats": {
+   "new": 0,
+   "updated": 25,
+   "unchanged": 22,
+   "duplicates_in_run": 0,
+   "collected": 1500,
+   "kept": 47,
+   "filtered_out": 1453,
+   "packs": 102,
+   "total": 765,
+   "tracker_added": 0
+  },
+  "finished": "2026-12-19 23:03"
  }
 ]

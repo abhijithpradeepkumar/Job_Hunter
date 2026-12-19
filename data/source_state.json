@@ -6,13 +6,13 @@
  },
  "arbeitnow": {
   "enabled": true,
-  "last_run": "2026-12-19 20:15",
+  "last_run": "2026-12-19 23:03",
   "last_status": "ok",
   "jobs_found": 1500,
   "error": "",
   "warnings": [],
   "seconds": 4.2,
-  "last_success": "2026-12-19 20:15"
+  "last_success": "2026-12-19 23:03"
  },
  "remotive": {
   "enabled": true,
