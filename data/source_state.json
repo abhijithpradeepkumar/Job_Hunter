@@ -6,13 +6,13 @@
  },
  "arbeitnow": {
   "enabled": true,
-  "last_run": "2026-12-22 19:17",
+  "last_run": "2026-12-22 23:52",
   "last_status": "ok",
   "jobs_found": 1500,
   "error": "",
   "warnings": [],
-  "seconds": 4.3,
-  "last_success": "2026-12-22 19:17"
+  "seconds": 4.2,
+  "last_success": "2026-12-22 23:52"
  },
  "remotive": {
   "enabled": true,
@@ -26,35 +26,35 @@
  },
  "greenhouse": {
   "enabled": true,
-  "last_run": "2026-12-22 19:17",
+  "last_run": "2026-12-22 23:52",
   "last_status": "partial",
-  "jobs_found": 717,
+  "jobs_found": 718,
   "error": "",
   "warnings": [
    "board 'bhindilabspteltd': 404 not found: https://boards-api.greenhouse.io/v1/boards/bhindilabspteltd/jobs"
   ],
-  "seconds": 7.0,
-  "last_success": "2026-12-22 19:17"
+  "seconds": 7.1,
+  "last_success": "2026-12-22 23:52"
  },
  "lever": {
   "enabled": true,
-  "last_run": "2026-12-22 19:17",
+  "last_run": "2026-12-22 23:52",
   "last_status": "ok",
-  "jobs_found": 293,
+  "jobs_found": 297,
   "error": "",
   "warnings": [],
-  "seconds": 6.6,
-  "last_success": "2026-12-22 19:17"
+  "seconds": 2.1,
+  "last_success": "2026-12-22 23:52"
  },
  "ashby": {
   "enabled": true,
-  "last_run": "2026-12-22 19:17",
+  "last_run": "2026-12-22 23:52",
   "last_status": "ok",
   "jobs_found": 275,
   "error": "",
   "warnings": [],
-  "seconds": 4.0,
-  "last_success": "2026-12-22 19:17"
+  "seconds": 4.1,
+  "last_success": "2026-12-22 23:52"
  },
  "career_pages": {
   "enabled": true,
@@ -78,12 +78,12 @@
  },
  "workable": {
   "enabled": true,
-  "last_run": "2026-12-22 19:17",
+  "last_run": "2026-12-22 23:52",
   "last_status": "ok",
   "jobs_found": 1436,
   "error": "",
   "warnings": [],
-  "seconds": 2.6,
-  "last_success": "2026-12-22 19:17"
+  "seconds": 1.5,
+  "last_success": "2026-12-22 23:52"
  }
 }
