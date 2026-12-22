@@ -6,65 +6,65 @@
  },
  "arbeitnow": {
   "enabled": true,
-  "last_run": "2026-12-21 22:37",
+  "last_run": "2026-12-22 03:54",
   "last_status": "ok",
   "jobs_found": 1500,
   "error": "",
   "warnings": [],
   "seconds": 4.2,
-  "last_success": "2026-12-21 22:37"
+  "last_success": "2026-12-22 03:54"
  },
  "remotive": {
   "enabled": true,
-  "last_run": "2026-12-21 15:07",
+  "last_run": "2026-12-22 03:54",
   "last_status": "ok",
   "jobs_found": 13,
   "error": "",
   "warnings": [],
   "seconds": 3.0,
-  "last_success": "2026-12-21 15:07"
+  "last_success": "2026-12-22 03:54"
  },
  "greenhouse": {
   "enabled": true,
-  "last_run": "2026-12-21 22:37",
+  "last_run": "2026-12-22 03:54",
   "last_status": "partial",
-  "jobs_found": 719,
+  "jobs_found": 720,
   "error": "",
   "warnings": [
    "board 'bhindilabspteltd': 404 not found: https://boards-api.greenhouse.io/v1/boards/bhindilabspteltd/jobs"
   ],
-  "seconds": 7.0,
-  "last_success": "2026-12-21 22:37"
+  "seconds": 7.1,
+  "last_success": "2026-12-22 03:54"
  },
  "lever": {
   "enabled": true,
-  "last_run": "2026-12-21 22:37",
+  "last_run": "2026-12-22 03:54",
   "last_status": "ok",
-  "jobs_found": 292,
+  "jobs_found": 296,
   "error": "",
   "warnings": [],
   "seconds": 2.1,
-  "last_success": "2026-12-21 22:37"
+  "last_success": "2026-12-22 03:54"
  },
  "ashby": {
   "enabled": true,
-  "last_run": "2026-12-21 22:37",
+  "last_run": "2026-12-22 03:54",
   "last_status": "ok",
-  "jobs_found": 277,
+  "jobs_found": 278,
   "error": "",
   "warnings": [],
   "seconds": 4.0,
-  "last_success": "2026-12-21 22:37"
+  "last_success": "2026-12-22 03:54"
  },
  "career_pages": {
   "enabled": true,
-  "last_run": "2026-12-21 15:07",
+  "last_run": "2026-12-22 03:54",
   "last_status": "ok",
   "jobs_found": 0,
   "error": "",
   "warnings": [],
   "seconds": 0.0,
-  "last_success": "2026-12-21 15:07"
+  "last_success": "2026-12-22 03:54"
  },
  "rss": {
   "enabled": true,
@@ -78,12 +78,12 @@
  },
  "workable": {
   "enabled": true,
-  "last_run": "2026-12-21 22:37",
+  "last_run": "2026-12-22 03:54",
   "last_status": "ok",
-  "jobs_found": 1488,
+  "jobs_found": 1490,
   "error": "",
   "warnings": [],
-  "seconds": 1.5,
-  "last_success": "2026-12-21 22:37"
+  "seconds": 1.9,
+  "last_success": "2026-12-22 03:54"
  }
 }
