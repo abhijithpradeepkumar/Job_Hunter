@@ -904,5 +904,25 @@
    "tracker_added": 0
   },
   "finished": "2026-12-27 19:44"
+ },
+ {
+  "started": "2026-12-27 23:48",
+  "ok": true,
+  "errors": [
+   "greenhouse: board 'bhindilabspteltd': 404 not found: https://boards-api.greenhouse.io/v1/boards/bhindilabspteltd/jobs"
+  ],
+  "stats": {
+   "new": 1,
+   "updated": 32,
+   "unchanged": 684,
+   "duplicates_in_run": 384,
+   "collected": 4196,
+   "kept": 1101,
+   "filtered_out": 3095,
+   "packs": 119,
+   "total": 907,
+   "tracker_added": 0
+  },
+  "finished": "2026-12-27 23:50"
  }
 ]
