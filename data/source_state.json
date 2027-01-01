@@ -6,27 +6,27 @@
  },
  "arbeitnow": {
   "enabled": true,
-  "last_run": "2027-01-01 08:13",
+  "last_run": "2027-01-01 16:40",
   "last_status": "ok",
-  "jobs_found": 1379,
+  "jobs_found": 1358,
   "error": "",
   "warnings": [],
   "seconds": 4.1,
-  "last_success": "2027-01-01 08:13"
+  "last_success": "2027-01-01 16:40"
  },
  "remotive": {
   "enabled": true,
-  "last_run": "2027-01-01 00:29",
+  "last_run": "2027-01-01 16:40",
   "last_status": "ok",
   "jobs_found": 9,
   "error": "",
   "warnings": [],
   "seconds": 3.0,
-  "last_success": "2027-01-01 00:29"
+  "last_success": "2027-01-01 16:40"
  },
  "greenhouse": {
   "enabled": true,
-  "last_run": "2027-01-01 08:13",
+  "last_run": "2027-01-01 16:40",
   "last_status": "partial",
   "jobs_found": 699,
   "error": "",
@@ -34,56 +34,56 @@
    "board 'bhindilabspteltd': 404 not found: https://boards-api.greenhouse.io/v1/boards/bhindilabspteltd/jobs"
   ],
   "seconds": 7.0,
-  "last_success": "2027-01-01 08:13"
+  "last_success": "2027-01-01 16:40"
  },
  "lever": {
   "enabled": true,
-  "last_run": "2027-01-01 08:13",
+  "last_run": "2027-01-01 16:40",
   "last_status": "ok",
   "jobs_found": 299,
   "error": "",
   "warnings": [],
-  "seconds": 5.3,
-  "last_success": "2027-01-01 08:13"
+  "seconds": 3.3,
+  "last_success": "2027-01-01 16:40"
  },
  "ashby": {
   "enabled": true,
-  "last_run": "2027-01-01 08:13",
+  "last_run": "2027-01-01 16:40",
   "last_status": "ok",
-  "jobs_found": 276,
+  "jobs_found": 277,
   "error": "",
   "warnings": [],
   "seconds": 4.0,
-  "last_success": "2027-01-01 08:13"
+  "last_success": "2027-01-01 16:40"
  },
  "career_pages": {
   "enabled": true,
-  "last_run": "2027-01-01 00:29",
+  "last_run": "2027-01-01 16:40",
   "last_status": "ok",
   "jobs_found": 0,
   "error": "",
   "warnings": [],
   "seconds": 0.0,
-  "last_success": "2027-01-01 00:29"
+  "last_success": "2027-01-01 16:40"
  },
  "rss": {
   "enabled": true,
-  "last_run": "2027-01-01 08:13",
+  "last_run": "2027-01-01 16:40",
   "last_status": "ok",
   "jobs_found": 0,
   "error": "",
   "warnings": [],
   "seconds": 0.0,
-  "last_success": "2027-01-01 08:13"
+  "last_success": "2027-01-01 16:40"
  },
  "workable": {
   "enabled": true,
-  "last_run": "2027-01-01 08:13",
+  "last_run": "2027-01-01 16:40",
   "last_status": "ok",
-  "jobs_found": 908,
+  "jobs_found": 909,
   "error": "",
   "warnings": [],
-  "seconds": 2.0,
-  "last_success": "2027-01-01 08:13"
+  "seconds": 2.2,
+  "last_success": "2027-01-01 16:40"
  }
 }
